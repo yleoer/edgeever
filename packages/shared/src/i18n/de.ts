@@ -67,6 +67,32 @@ export const de = {
     "checkbox": "Kontrollkästchen",
     "date": "Datum"
   },
+  "whiteboard": {
+    "name": "Whiteboard",
+    "menuLabel": "Whiteboard (Excalidraw)",
+    "title": "Whiteboard-Titel",
+    "back": "Zurück zu Notizen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert",
+    "unsaved": "Ungespeichert",
+    "readOnly": "Schreibgeschützt",
+    "loading": "Whiteboard wird geladen…",
+    "offline": "Verbinde dich wieder, um Whiteboard-Dateien zu speichern. Deine aktuelle Zeichenfläche bleibt erhalten.",
+    "conflict": "Dieses Whiteboard wurde anderswo aktualisiert. Vor dem Speichern neu laden.",
+    "reload": "Neu laden",
+    "error": "Whiteboard-Aktion fehlgeschlagen. Bitte erneut versuchen.",
+    "loadError": "Whiteboard-Szene konnte nicht geladen werden.",
+    "exportPng": "PNG exportieren",
+    "exportSvg": "SVG exportieren",
+    "exportFile": ".excalidraw exportieren",
+    "importFile": ".excalidraw importieren",
+    "copyImage": "Bild kopieren",
+    "copied": "Bild in die Zwischenablage kopiert",
+    "copyFailed": "Bild konnte nicht kopiert werden. Nutze PNG exportieren.",
+    "emptyCanvas": "Die Zeichenfläche ist leer. Zeichne zuerst etwas.",
+    "downloadSource": "Originalquelle herunterladen"
+  },
   "poster": {
     "design": {
       "downloadSource": "Originalquelle herunterladen",
@@ -1177,6 +1203,10 @@ export const de = {
     }
   },
   "notebookTree": {
+    "copyId": "Notizbuch-ID kopieren",
+    "copyIdAfterSync": "Zum Kopieren der Notizbuch-ID synchronisieren",
+    "idCopied": "Notizbuch-ID kopiert: {{id}}",
+    "idCopyFailed": "Notizbuch-ID konnte nicht kopiert werden.",
     "dragNotebook": "Notizbuch „{{name}}“ verschieben",
     "expandCollapse": "Ausklappen/Einklappen",
     "collapse": "{{name}} einklappen",
@@ -1560,6 +1590,8 @@ export const de = {
       "version": "Version",
       "source": "Quelle",
       "installedAt": "Installiert",
+      "author": "Autor",
+      "category": "Kategorie",
       "networkHosts": "Deklarierte Websites (Legacy-Metadaten)"
     },
     "updates": {
@@ -1581,6 +1613,7 @@ export const de = {
     "panel": "Plugin-Panel",
     "panelDescription": "Diese Oberfläche wird von einem aktivierten, vertrauenswürdigen Plugin bereitgestellt.",
     "sources": {
+      "official": "Offiziell",
       "verified": "Verifiziert",
       "community": "Community",
       "github": "GitHub-Sideload",
@@ -1605,7 +1638,14 @@ export const de = {
       "precheck": "Vorabprüfung",
       "precheckRunning": "Vorabprüfung läuft…",
       "precheckPassed": "Vorabprüfung bestanden. Fügen Sie plugins/{{id}}.json im Community-Repository hinzu, unter Verwendung derselben Repository-URL und Plugin-ID.",
-      "openSubmission": "Einreichungsanleitung öffnen"
+      "openSubmission": "Einreichungsanleitung öffnen",
+      "searchPlaceholder": "Plugins durchsuchen…",
+      "installedOnly": "Nur installierte",
+      "count": "{{count}} Plugins angezeigt",
+      "noMatches": "Keine passenden Plugins gefunden.",
+      "installed": "Installiert",
+      "official": "Offiziell",
+      "installFromUrl": "Über URL installieren"
     },
     "toolbar": {
       "open": "Plugins",

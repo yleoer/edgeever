@@ -67,6 +67,32 @@ export const es = {
     "checkbox": "Casilla de verificación",
     "date": "Fecha"
   },
+  "whiteboard": {
+    "name": "Pizarra",
+    "menuLabel": "Pizarra (Excalidraw)",
+    "title": "Título de la pizarra",
+    "back": "Volver a las notas",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "unsaved": "Sin guardar",
+    "readOnly": "Solo lectura",
+    "loading": "Cargando pizarra…",
+    "offline": "Conéctate para guardar los archivos de la pizarra. Tu lienzo actual se conserva.",
+    "conflict": "Esta pizarra se actualizó en otro lugar. Recárgala antes de guardar.",
+    "reload": "Recargar",
+    "error": "No se pudo completar la acción de la pizarra. Inténtalo de nuevo.",
+    "loadError": "No se pudo cargar la escena de la pizarra.",
+    "exportPng": "Exportar PNG",
+    "exportSvg": "Exportar SVG",
+    "exportFile": "Exportar .excalidraw",
+    "importFile": "Importar .excalidraw",
+    "copyImage": "Copiar imagen",
+    "copied": "Imagen copiada al portapapeles",
+    "copyFailed": "No se pudo copiar la imagen. Usa Exportar PNG.",
+    "emptyCanvas": "El lienzo está vacío. Dibuja algo primero.",
+    "downloadSource": "Descargar fuente original"
+  },
   "poster": {
     "design": {
       "downloadSource": "Descargar archivo de origen original",
@@ -1177,6 +1203,10 @@ export const es = {
     }
   },
   "notebookTree": {
+    "copyId": "Copiar ID de la libreta",
+    "copyIdAfterSync": "Sincroniza para copiar el ID de la libreta",
+    "idCopied": "ID de la libreta copiado: {{id}}",
+    "idCopyFailed": "No se pudo copiar el ID de la libreta.",
     "dragNotebook": "Mover libreta “{{name}}”",
     "expandCollapse": "Expandir/contraer",
     "collapse": "Contraer {{name}}",
@@ -1560,6 +1590,8 @@ export const es = {
       "version": "Versión",
       "source": "Origen",
       "installedAt": "Instalado",
+      "author": "Autor",
+      "category": "Categoría",
       "networkHosts": "Sitios web declarados (metadatos heredados)"
     },
     "updates": {
@@ -1581,6 +1613,7 @@ export const es = {
     "panel": "Panel del plugin",
     "panelDescription": "Esta interfaz la proporciona un plugin de confianza activado.",
     "sources": {
+      "official": "Oficial",
       "verified": "Verificado",
       "community": "Comunidad",
       "github": "Carga lateral desde GitHub",
@@ -1605,7 +1638,14 @@ export const es = {
       "precheck": "Comprobación previa",
       "precheckRunning": "Comprobando…",
       "precheckPassed": "Comprobación previa superada. Añade plugins/{{id}}.json en el repositorio de la comunidad usando esta misma URL de repositorio y el ID del plugin.",
-      "openSubmission": "Abrir instrucciones de envío"
+      "openSubmission": "Abrir instrucciones de envío",
+      "searchPlaceholder": "Buscar complementos…",
+      "installedOnly": "Solo instalados",
+      "count": "Mostrando {{count}} complementos",
+      "noMatches": "No se encontraron complementos.",
+      "installed": "Instalado",
+      "official": "Oficial",
+      "installFromUrl": "Instalar desde URL"
     },
     "toolbar": {
       "open": "Plugins",

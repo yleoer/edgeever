@@ -29,6 +29,7 @@ import {
   Download,
   RotateCcw,
   FileText,
+  PenTool,
   Workflow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ClipboardCopyNotice } from "./ClipboardCopyNotice";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import { NotebookTreeItem } from "./NotebookTreeItem";
 import { api, getConfiguredDesktopApiBaseUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -345,6 +348,10 @@ const CreateMemoTypeItems = ({
       <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("poster")}>
         <FileText className="h-4 w-4 shrink-0" />
         <span className="min-w-0 flex-1 truncate">{t("poster.name")}</span>
+      </DropdownMenuItem>
+      <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("whiteboard")}>
+        <PenTool className="h-4 w-4 shrink-0" />
+        <span className="min-w-0 flex-1 truncate">{t("whiteboard.menuLabel")}</span>
         <span className={BETA_BADGE_CLASSNAME}>Beta</span>
       </DropdownMenuItem>
       <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("table")}>
@@ -580,6 +587,19 @@ export const NotebookPane = ({
   const [collapsedNotebookIds, setCollapsedNotebookIds] = useState<Set<string>>(readNotebookTreeCollapsedIdsPreference);
   const [notebookSectionCollapsed, setNotebookSectionCollapsed] = useState(readNotebookSectionCollapsedPreference);
 
+  const [idCopyNotice, setIdCopyNotice] = useState<{ id: string; status: "copied" | "error" } | null>(null);
+
+  const handleCopyNotebookId = async (id: string) => {
+    const copied = await copyTextToClipboard(id).catch(() => false);
+    setIdCopyNotice({ id, status: copied ? "copied" : "error" });
+  };
+
+  useEffect(() => {
+    if (!idCopyNotice) return;
+    const timer = window.setTimeout(() => setIdCopyNotice(null), idCopyNotice.status === "copied" ? 2200 : 3000);
+    return () => window.clearTimeout(timer);
+  }, [idCopyNotice]);
+
   const handleMoveNotebook = useCallback((notebookId: string, targetNotebookId: string, position: NotebookDropPosition) => {
     setNotebookSortMode("custom");
     onMoveNotebook(notebookId, targetNotebookId, position);
@@ -783,7 +803,7 @@ export const NotebookPane = ({
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-180" aria-hidden="true" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" sideOffset={8} className="w-52">
+            <DropdownMenuContent align="start" sideOffset={8} className="w-60">
               <CreateMemoTypeItems onCreateMemo={onCreateMemo} onOpenTemplates={showTemplateEntry ? onOpenTemplates : undefined} />
             </DropdownMenuContent>
           </DropdownMenu>
@@ -884,6 +904,7 @@ export const NotebookPane = ({
                 selectedNotebookId={selectedNotebookId}
                 onSelect={onSelect}
                 onCreateNotebook={onCreateNotebook}
+                onCopyNotebookId={handleCopyNotebookId}
                 onRenameNotebook={onRenameNotebook}
                 onImportMarkdown={onImportMarkdown}
               onEditNotebookAppearance={onEditNotebookAppearance}
@@ -939,7 +960,7 @@ export const NotebookPane = ({
                   </TooltipTrigger>
                   <TooltipContent side="right">{t("diagram.createType")}</TooltipContent>
                 </Tooltip>
-                <DropdownMenuContent align="start" side="right" sideOffset={8} className="w-52">
+                <DropdownMenuContent align="start" side="right" sideOffset={8} className="w-60">
                   <CreateMemoTypeItems onCreateMemo={onCreateMemo} onOpenTemplates={showTemplateEntry ? onOpenTemplates : undefined} />
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -1036,6 +1057,11 @@ export const NotebookPane = ({
           </div>
         </div>
       </footer>
+      )}
+      {idCopyNotice && (
+        <ClipboardCopyNotice status={idCopyNotice.status}>
+          {t(idCopyNotice.status === "copied" ? "notebookTree.idCopied" : "notebookTree.idCopyFailed", { id: idCopyNotice.id })}
+        </ClipboardCopyNotice>
       )}
     </div>
   );
